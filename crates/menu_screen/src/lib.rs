@@ -27,6 +27,6 @@ fn setup(background: Res<MenuBackgroundAsset>, mut commands: Commands) {
     commands.spawn((Camera2d, DespawnOnExit(AppState::MainMenu)));
 }
 
-fn on_press_start(_trigger: On<Pointer<Click>>, mut next_state: ResMut<NextState<AppState>>) {
+fn on_press_start(_trigger: On<PointerClick>, mut next_state: ResMut<NextState<AppState>>) {
     next_state.set(AppState::WorldGeneration);
 }

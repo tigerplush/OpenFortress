@@ -31,7 +31,7 @@ impl WorkOrderQueue {
 }
 
 fn unregister_work_order(
-    trigger: On<Remove, WorkOrder>,
+    trigger: On<Remove<WorkOrder>>,
     mut work_order_queue: ResMut<WorkOrderQueue>,
     work_orders: Query<&WorkOrder>,
 ) {

@@ -33,14 +33,14 @@ impl FromWorld for IconAsset {
             let mut layouts = world.resource_mut::<Assets<TextureAtlasLayout>>();
             layouts.add(layout)
         };
-        let assets = world.resource::<AssetServer>();
+        let asset_server = world.resource::<AssetServer>();
         IconAsset {
-            image: assets.load_with_settings(
-                IconAsset::PATH,
-                |settings: &mut ImageLoaderSettings| {
+            image: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
+                })
+                .load(IconAsset::PATH),
             layout_handle,
         }
     }

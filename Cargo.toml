@@ -16,11 +16,11 @@ license = "MIT OR Apache-2.0"
 default = []
 
 [workspace.dependencies]
-bevy = "0.18.1"
+bevy = "0.20.1"
 noise = "0.9"
 priority-queue = "2.7.0"
-leafwing-input-manager = "0.20.0"
-bevy-inspector-egui = "0.36"
+leafwing-input-manager = "0.22.0"
+bevy-inspector-egui = "0.38"
 
 [dependencies]
 animation = { path = "crates/animation"}

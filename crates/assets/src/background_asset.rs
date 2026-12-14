@@ -14,14 +14,14 @@ impl MenuBackgroundAsset {
 
 impl FromWorld for MenuBackgroundAsset {
     fn from_world(world: &mut World) -> Self {
-        let assets = world.resource::<AssetServer>();
+        let asset_server = world.resource::<AssetServer>();
         MenuBackgroundAsset {
-            sprite: assets.load_with_settings(
-                MenuBackgroundAsset::PATH,
-                |settings: &mut ImageLoaderSettings| {
+            sprite: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
+                })
+                .load(MenuBackgroundAsset::PATH),
         }
     }
 }

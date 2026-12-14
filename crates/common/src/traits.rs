@@ -1,7 +1,9 @@
 use std::borrow::Cow;
 
 use bevy::{
-    ecs::{relationship::RelatedSpawnerCommands, system::IntoObserverSystem},
+    ecs::{
+        observer::IntoObserver, relationship::RelatedSpawnerCommands, system::IntoObserverSystem,
+    },
     prelude::*,
 };
 
@@ -14,17 +16,17 @@ pub use neighbors::*;
 pub use ui_root::*;
 
 pub trait AddNamedObserver {
-    fn add_named_observer<E: Event, B: Bundle, M>(
+    fn add_named_observer<M>(
         &mut self,
-        observer: impl IntoObserverSystem<E, B, M>,
+        observer: impl IntoObserver<M>,
         name: impl Into<Cow<'static, str>>,
     ) -> &mut Self;
 }
 
 impl AddNamedObserver for App {
-    fn add_named_observer<E: Event, B: Bundle, M>(
+    fn add_named_observer<M>(
         &mut self,
-        observer: impl IntoObserverSystem<E, B, M>,
+        observer: impl IntoObserver<M>,
         name: impl Into<Cow<'static, str>>,
     ) -> &mut Self {
         self.world_mut()
@@ -35,19 +37,19 @@ impl AddNamedObserver for App {
 }
 
 pub trait SpawnNamedObserver {
-    fn spawn_named_observer<E: Event, B: Bundle, M>(
+    fn spawn_named_observer<E: EventPattern, M, I: IntoObserverSystem<E, M>>(
         &mut self,
         target: Entity,
-        observer: impl IntoObserverSystem<E, B, M>,
+        observer: I,
         name: impl Into<Cow<'static, str>>,
     ) -> &mut Self;
 }
 
 impl SpawnNamedObserver for Commands<'_, '_> {
-    fn spawn_named_observer<E: Event, B: Bundle, M>(
+    fn spawn_named_observer<E: EventPattern, M, I: IntoObserverSystem<E, M>>(
         &mut self,
         target: Entity,
-        observer: impl IntoObserverSystem<E, B, M>,
+        observer: I,
         name: impl Into<Cow<'static, str>>,
     ) -> &mut Self {
         self.spawn((Observer::new(observer).with_entity(target), Name::new(name)));
@@ -56,10 +58,10 @@ impl SpawnNamedObserver for Commands<'_, '_> {
 }
 
 impl SpawnNamedObserver for RelatedSpawnerCommands<'_, ChildOf> {
-    fn spawn_named_observer<E: Event, B: Bundle, M>(
+    fn spawn_named_observer<E: EventPattern, M, I: IntoObserverSystem<E, M>>(
         &mut self,
         target: Entity,
-        observer: impl IntoObserverSystem<E, B, M>,
+        observer: I,
         name: impl Into<Cow<'static, str>>,
     ) -> &mut Self {
         self.spawn((Observer::new(observer).with_entity(target), Name::new(name)));

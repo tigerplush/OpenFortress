@@ -35,7 +35,7 @@ pub fn plugin(app: &mut App) {
 ///
 /// Is called when a [`ChunkVisualisation`]` is inserted into an entity
 pub(crate) fn on_insert(
-    trigger: On<Insert, ChunkVisualisation>,
+    trigger: On<Insert<ChunkVisualisation>>,
     chunk_visualisation_settings: Res<ChunkVisualisationSettings>,
     mut world_map: ResMut<WorldMap>,
     tileset: Res<TilesetAsset>,

@@ -2,6 +2,7 @@ use assets::{font_asset::FontAsset, sound_assets::SoundAsset, ui_panel_asset::Ui
 use bevy::{
     color::palettes::css::{BLACK, WHITE},
     prelude::*,
+    ui_widgets::Button,
 };
 use common::traits::AddNamedObserver;
 
@@ -28,7 +29,7 @@ pub fn plugin(app: &mut App) {
 }
 
 fn add_button(
-    trigger: On<Add, UiButton>,
+    trigger: On<Add<UiButton>>,
     font_asset: Res<FontAsset>,
     panel_asset: Res<UiPanelAsset>,
     query: Query<&UiButton>,
@@ -51,8 +52,8 @@ fn add_button(
                 children![(
                     Text::new(label),
                     TextFont {
-                        font: font_asset.font.clone(),
-                        font_size: 50.0,
+                        font: FontSource::Handle(font_asset.font.clone()), // font_asset.font.clone(),
+                        font_size: FontSize::Px(50.0),                     //50.0,
                         ..default()
                     },
                     TextColor(BLACK.into()),
