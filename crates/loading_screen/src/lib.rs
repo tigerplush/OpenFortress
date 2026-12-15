@@ -6,7 +6,8 @@ pub fn plugin(app: &mut App) {
     app.add_systems(OnEnter(AppState::Loading), setup)
         .add_systems(
             Update,
-            continue_to_title_screen.run_if(all_assets_loaded.and(in_state(AppState::Loading))),
+            continue_to_title_screen
+                .run_if(all_assets_loaded.and_then(in_state(AppState::Loading))),
         );
 }
 

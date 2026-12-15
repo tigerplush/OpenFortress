@@ -33,12 +33,12 @@ fn setup(asset_server: Res<AssetServer>, mut commands: Commands) {
                 ..default()
             },
             ImageNode {
-                image: asset_server.load_with_settings(
-                    "ui/open_fortress_splashscreen.png",
-                    |settings: &mut ImageLoaderSettings| {
+                image: asset_server
+                    .load_builder()
+                    .with_settings(|settings: &mut ImageLoaderSettings| {
                         settings.sampler = ImageSampler::nearest()
-                    },
-                ),
+                    })
+                    .load("ui/open_fortress_splashscreen.png"),
                 ..default()
             },
             ImageNodeFade::default()

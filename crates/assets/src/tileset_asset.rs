@@ -22,38 +22,38 @@ impl TilesetAsset {
 
 impl FromWorld for TilesetAsset {
     fn from_world(world: &mut World) -> Self {
-        let assets = world.resource::<AssetServer>();
+        let asset_server = world.resource::<AssetServer>();
         TilesetAsset {
-            soil_tileset: assets.load_with_settings(
-                TilesetAsset::SOIL_PATH,
-                |settings: &mut ImageLoaderSettings| {
+            soil_tileset: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
-            fog_tileset: assets.load_with_settings(
-                TilesetAsset::FOG_PATH,
-                |settings: &mut ImageLoaderSettings| {
+                })
+                .load(TilesetAsset::SOIL_PATH),
+            fog_tileset: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
-            blocked_tileset: assets.load_with_settings(
-                TilesetAsset::BLOCKED_PATH,
-                |settings: &mut ImageLoaderSettings| {
+                })
+                .load(TilesetAsset::FOG_PATH),
+            water_tileset: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
-            water_tileset: assets.load_with_settings(
-                TilesetAsset::WATER_PATH,
-                |settings: &mut ImageLoaderSettings| {
+                })
+                .load(TilesetAsset::WATER_PATH),
+            blocked_tileset: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
-            floor_tileset: assets.load_with_settings(
-                TilesetAsset::FLOOR_PATH,
-                |settings: &mut ImageLoaderSettings| {
+                })
+                .load(TilesetAsset::BLOCKED_PATH),
+            floor_tileset: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
+                })
+                .load(TilesetAsset::FLOOR_PATH),
         }
     }
 }

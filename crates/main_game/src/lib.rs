@@ -25,7 +25,7 @@ fn setup(mut commands: Commands) {
 }
 
 fn add_vis_to_work_order(
-    trigger: On<Add, WorkOrder>,
+    trigger: On<Add<WorkOrder>>,
     icon_asset: Res<IconAsset>,
     mut commands: Commands,
 ) {

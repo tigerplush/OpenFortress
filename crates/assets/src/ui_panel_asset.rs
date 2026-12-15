@@ -15,14 +15,14 @@ impl UiPanelAsset {
 
 impl FromWorld for UiPanelAsset {
     fn from_world(world: &mut World) -> Self {
-        let assets = world.resource::<AssetServer>();
+        let asset_server = world.resource::<AssetServer>();
         UiPanelAsset {
-            image: assets.load_with_settings(
-                UiPanelAsset::PATH,
-                |settings: &mut ImageLoaderSettings| {
+            image: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
+                })
+                .load(UiPanelAsset::PATH),
             slicer: TextureSlicer {
                 border: BorderRect::all(16.0),
                 center_scale_mode: SliceScaleMode::Stretch,

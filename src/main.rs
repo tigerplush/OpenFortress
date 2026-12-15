@@ -34,6 +34,6 @@ fn main() -> AppExit {
     app.run()
 }
 
-fn add_egui_context(trigger: On<Add, Camera2d>, mut commands: Commands) {
+fn add_egui_context(trigger: On<Add<Camera2d>>, mut commands: Commands) {
     commands.entity(trigger.entity).insert(PrimaryEguiContext);
 }

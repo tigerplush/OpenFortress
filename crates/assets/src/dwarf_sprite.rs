@@ -20,14 +20,14 @@ impl FromWorld for DwarfSpriteAsset {
             let mut layouts = world.resource_mut::<Assets<TextureAtlasLayout>>();
             layouts.add(layout)
         };
-        let assets = world.resource::<AssetServer>();
+        let asset_server = world.resource::<AssetServer>();
         DwarfSpriteAsset {
-            sprite: assets.load_with_settings(
-                DwarfSpriteAsset::PATH,
-                |settings: &mut ImageLoaderSettings| {
+            sprite: asset_server
+                .load_builder()
+                .with_settings(|settings: &mut ImageLoaderSettings| {
                     settings.sampler = ImageSampler::nearest();
-                },
-            ),
+                })
+                .load(DwarfSpriteAsset::PATH),
             texture_atlas: TextureAtlas {
                 index: 0,
                 layout: layout_handle,

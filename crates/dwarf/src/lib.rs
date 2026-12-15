@@ -12,7 +12,7 @@ pub fn plugin(app: &mut App) {
 #[require(AnimationConfig, WorldCoordinates)]
 pub struct Dwarf;
 
-fn on_add_dwarf(trigger: On<Add, Dwarf>, dwarf: Res<DwarfSpriteAsset>, mut commands: Commands) {
+fn on_add_dwarf(trigger: On<Add<Dwarf>>, dwarf: Res<DwarfSpriteAsset>, mut commands: Commands) {
     commands.entity(trigger.entity).insert((
         Name::new("Dwarf"),
         Sprite {
