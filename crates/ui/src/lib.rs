@@ -28,7 +28,10 @@ pub fn plugin(app: &mut App) {
         ),
     )
     .add_named_observer(on_add_button, "on_add_button")
-    .add_named_observer(on_pressed_trigger_sound_effect, "on_pressed_trigger_sound_effect");
+    .add_named_observer(
+        on_pressed_trigger_sound_effect,
+        "on_pressed_trigger_sound_effect",
+    );
 }
 
 fn on_add_button(
@@ -85,7 +88,11 @@ fn trigger_interaction_sound_effect(
     }
 }
 
-fn on_pressed_trigger_sound_effect(_trigger: On<Add<Pressed>>, sound_assets: Res<SoundAsset>, mut commands: Commands) {
+fn on_pressed_trigger_sound_effect(
+    _trigger: On<Add<Pressed>>,
+    sound_assets: Res<SoundAsset>,
+    mut commands: Commands,
+) {
     let source = sound_assets.press.clone();
     commands.spawn((
         Name::new("Button Sound"),
