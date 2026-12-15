@@ -1,7 +1,6 @@
-use bevy::{
-    image::{ImageLoaderSettings, ImageSampler},
-    prelude::*,
-};
+use bevy::prelude::*;
+
+use crate::LoadPixelArt;
 
 #[derive(Asset, Clone, Resource, TypePath)]
 pub struct IconAsset {
@@ -35,12 +34,7 @@ impl FromWorld for IconAsset {
         };
         let asset_server = world.resource::<AssetServer>();
         IconAsset {
-            image: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(IconAsset::PATH),
+            image: asset_server.load_pixel_art(IconAsset::PATH),
             layout_handle,
         }
     }

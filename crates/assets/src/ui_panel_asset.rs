@@ -1,7 +1,6 @@
-use bevy::{
-    image::{ImageLoaderSettings, ImageSampler},
-    prelude::*,
-};
+use bevy::prelude::*;
+
+use crate::LoadPixelArt;
 
 #[derive(Asset, Clone, Resource, TypePath)]
 pub struct UiPanelAsset {
@@ -17,12 +16,7 @@ impl FromWorld for UiPanelAsset {
     fn from_world(world: &mut World) -> Self {
         let asset_server = world.resource::<AssetServer>();
         UiPanelAsset {
-            image: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(UiPanelAsset::PATH),
+            image: asset_server.load_pixel_art(UiPanelAsset::PATH),
             slicer: TextureSlicer {
                 border: BorderRect::all(16.0),
                 center_scale_mode: SliceScaleMode::Stretch,
