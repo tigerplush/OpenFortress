@@ -1,7 +1,6 @@
-use bevy::{
-    image::{ImageLoaderSettings, ImageSampler},
-    prelude::*,
-};
+use bevy::prelude::*;
+
+use crate::LoadPixelArt;
 
 #[derive(Asset, Clone, Resource, TypePath)]
 pub struct TilesetAsset {
@@ -24,36 +23,11 @@ impl FromWorld for TilesetAsset {
     fn from_world(world: &mut World) -> Self {
         let asset_server = world.resource::<AssetServer>();
         TilesetAsset {
-            soil_tileset: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(TilesetAsset::SOIL_PATH),
-            fog_tileset: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(TilesetAsset::FOG_PATH),
-            water_tileset: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(TilesetAsset::WATER_PATH),
-            blocked_tileset: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(TilesetAsset::BLOCKED_PATH),
-            floor_tileset: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(TilesetAsset::FLOOR_PATH),
+            soil_tileset: asset_server.load_pixel_art(TilesetAsset::SOIL_PATH),
+            fog_tileset: asset_server.load_pixel_art(TilesetAsset::FOG_PATH),
+            water_tileset: asset_server.load_pixel_art(TilesetAsset::WATER_PATH),
+            blocked_tileset: asset_server.load_pixel_art(TilesetAsset::BLOCKED_PATH),
+            floor_tileset: asset_server.load_pixel_art(TilesetAsset::FLOOR_PATH),
         }
     }
 }

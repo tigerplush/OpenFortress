@@ -1,7 +1,6 @@
-use bevy::{
-    image::{ImageLoaderSettings, ImageSampler},
-    prelude::*,
-};
+use bevy::prelude::*;
+
+use crate::LoadPixelArt;
 
 #[derive(Asset, Clone, Resource, TypePath)]
 pub struct DwarfSpriteAsset {
@@ -22,12 +21,7 @@ impl FromWorld for DwarfSpriteAsset {
         };
         let asset_server = world.resource::<AssetServer>();
         DwarfSpriteAsset {
-            sprite: asset_server
-                .load_builder()
-                .with_settings(|settings: &mut ImageLoaderSettings| {
-                    settings.sampler = ImageSampler::nearest();
-                })
-                .load(DwarfSpriteAsset::PATH),
+            sprite: asset_server.load_pixel_art(DwarfSpriteAsset::PATH),
             texture_atlas: TextureAtlas {
                 index: 0,
                 layout: layout_handle,
