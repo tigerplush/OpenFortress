@@ -15,11 +15,12 @@ use crate::{
 #[derive(Resource, Reflect)]
 #[reflect(Resource)]
 pub struct WorldMap {
-    chunks: HashMap<IVec3, Chunk>,
+    chunks: HashMap<ChunkCoordinates, Chunk>,
     #[reflect(ignore)]
     noise: OpenSimplex,
+    /// Contains the entity that chunks are spawned as child of
     pub(crate) entity: Entity,
-    block_states: HashMap<IVec3, f32>,
+    block_states: HashMap<IWorldCoordinates, f32>,
 }
 
 impl WorldMap {
@@ -43,7 +44,7 @@ impl WorldMap {
     /// Returns a chunk for a given coordinate. Will create a new one, if none has been created thus far.
     fn get_or_insert_chunk_mut(&mut self, coordinates: ChunkCoordinates) -> &mut Chunk {
         self.chunks
-            .entry(coordinates.0)
+            .entry(coordinates)
             .or_insert(Chunk::new(coordinates, self.noise))
     }
 
@@ -53,7 +54,7 @@ impl WorldMap {
         let (chunk_coordinate, block_coordinates) = coordinates.to_chunk_and_block();
         let index = to_index(block_coordinates);
         self.chunks
-            .get(&chunk_coordinate.0)
+            .get(&chunk_coordinate)
             .map(|chunk| chunk.blocks[index])
     }
 
@@ -61,7 +62,7 @@ impl WorldMap {
         let (chunk_coordinates, block_coordinates) = coordinates.to_chunk_and_block();
         let index = to_index(block_coordinates);
         self.chunks
-            .get(&chunk_coordinates.0)
+            .get(&chunk_coordinates)
             .is_none_or(|chunk| chunk.blocks[index].is_solid())
     }
 
@@ -70,7 +71,7 @@ impl WorldMap {
         let remaining_health = {
             *self
                 .block_states
-                .entry(coordinates.0)
+                .entry(coordinates)
                 .and_modify(|block| *block -= damage)
                 .or_insert(1.0 - damage)
         };
