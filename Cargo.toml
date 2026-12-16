@@ -33,7 +33,9 @@ splashscreen = { path = "crates/splashscreen"}
 ui = { path = "crates/ui"}
 world_generation = { path = "crates/world_generation"}
 bevy = { workspace = true }
-bevy-inspector-egui = { workspace = true }
+bevy-inspector-egui = { workspace = true}
+
+bevy_egui = { version = "0.43.0", features = ["bevy_ui"]}
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]

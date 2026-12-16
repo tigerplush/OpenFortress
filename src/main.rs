@@ -1,5 +1,6 @@
 use bevy::prelude::*;
 use bevy::window::WindowResolution;
+use bevy_egui::UiRenderOrder;
 use bevy_inspector_egui::bevy_egui::{EguiGlobalSettings, EguiPlugin, PrimaryEguiContext};
 use bevy_inspector_egui::quick::WorldInspectorPlugin;
 
@@ -14,7 +15,13 @@ fn main() -> AppExit {
         }),
         ..default()
     }));
-    app.add_plugins((EguiPlugin::default(), WorldInspectorPlugin::new()));
+    app.add_plugins((
+        EguiPlugin {
+            ui_render_order: UiRenderOrder::EguiAboveBevyUi,
+            ..default()
+        },
+        WorldInspectorPlugin::new(),
+    ));
     app.add_plugins((
         animation::plugin,
         assets::plugin,
