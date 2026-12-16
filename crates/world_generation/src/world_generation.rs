@@ -4,7 +4,7 @@ use bevy_inspector_egui::{
     egui,
 };
 use common::states::AppState;
-use map_generation::map_generation::WorldGenerationSettings;
+use map_generation::{WorldGenerationSettings, WorldSize};
 
 pub fn plugin(app: &mut App) {
     app.insert_resource(WorldGenerationSettings::default())
