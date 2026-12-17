@@ -9,7 +9,7 @@ use noise::{NoiseFn, OpenSimplex};
 
 use crate::{biome::Biome, chunk::CHUNK_SIZE};
 
-const EARTH_SIZE: UVec2 = UVec2::new(40_075_000, 2 * 12_756_000);
+const EARTH_SIZE: UVec2 = UVec2::new(40_075_017, 2 * 20_003_931);
 
 #[derive(Clone, Copy, Debug, Default, Reflect)]
 pub enum WorldSize {
