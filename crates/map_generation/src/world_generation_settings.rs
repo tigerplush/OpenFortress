@@ -7,7 +7,7 @@ use bevy::{
 use common::traits::Remap;
 use noise::{NoiseFn, OpenSimplex};
 
-use crate::{biome::Biome, chunk::CHUNK_SIZE};
+use crate::{biome::Biome, chunk::CHUNK_SIZE, noise_configuration::NoiseConfiguration};
 
 const EARTH_SIZE: UVec2 = UVec2::new(40_075_017, 2 * 20_003_931);
 
@@ -44,6 +44,9 @@ pub struct WorldGenerationSettings {
     pub land_cover: f64,
     #[reflect(ignore)]
     pub noise: OpenSimplex,
+    pub elevation: NoiseConfiguration,
+    pub temperature: NoiseConfiguration,
+    pub humidity: NoiseConfiguration,
     biomes: Vec<Biome>,
 }
 
@@ -56,6 +59,9 @@ impl WorldGenerationSettings {
             world_size,
             land_cover,
             noise: OpenSimplex::new(seed),
+            elevation: NoiseConfiguration::default(),
+            temperature: NoiseConfiguration::default(),
+            humidity: NoiseConfiguration::default(),
             biomes: Vec::new(),
         }
     }
