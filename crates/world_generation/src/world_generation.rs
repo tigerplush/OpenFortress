@@ -62,7 +62,6 @@ fn handle_ui(
             .changed()
         {
             dirty = true;
-            world_generation_settings.reseed();
         }
         egui::ComboBox::from_label("World Size")
             .selected_text(world_generation_settings.world_size.label())

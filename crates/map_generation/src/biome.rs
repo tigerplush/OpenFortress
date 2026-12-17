@@ -1,4 +1,4 @@
-use bevy::{color::palettes::css::WHITE, prelude::*};
+use bevy::prelude::*;
 
 #[derive(Reflect)]
 pub struct Biome {
@@ -7,10 +7,6 @@ pub struct Biome {
 }
 
 impl Biome {
-    pub fn uninit() -> Self {
-        Biome::new("UNINIT", WHITE)
-    }
-
     pub fn new(name: impl Into<String>, color: impl Into<Color>) -> Self {
         Biome {
             name: name.into(),

@@ -3,7 +3,9 @@ use bevy_ecs_tilemap::TilemapPlugin;
 use common::{constants::TILE_SIZE, states::AppState};
 
 use crate::{
-    WorldGenerationSettings, chunk_visualisation, messages::{BlockUpdate, UpdateMap}, world_map::WorldMap,
+    WorldGenerationSettings, chunk_visualisation,
+    messages::{BlockUpdate, UpdateMap},
+    world_map::WorldMap,
 };
 
 pub fn plugin(app: &mut App) {
