@@ -1,5 +1,13 @@
-use bevy::prelude::*;
-use noise::OpenSimplex;
+use bevy::{
+    asset::RenderAssetUsages,
+    color::palettes::css::{BLUE, GRAY, GREEN, YELLOW},
+    prelude::*,
+    render::render_resource::{Extent3d, TextureDimension, TextureFormat},
+};
+use common::traits::Remap;
+use noise::{NoiseFn, OpenSimplex};
+
+use crate::{biome::Biome, chunk::CHUNK_SIZE};
 
 const EARTH_SIZE: UVec2 = UVec2::new(40_075_000, 2 * 12_756_000);
 
@@ -33,74 +41,86 @@ impl WorldSize {
 pub struct WorldGenerationSettings {
     pub seed: u32,
     pub world_size: WorldSize,
+    pub land_cover: f64,
     #[reflect(ignore)]
     pub noise: OpenSimplex,
+    biomes: Vec<Biome>,
 }
 
 impl WorldGenerationSettings {
-    fn new(seed: u32, world_size: WorldSize) -> Self {
+    fn new(seed: u32, world_size: WorldSize, land_cover: f64) -> Self {
+        let water_border = 2.0 * (1.0 - land_cover) - 1.0;
+        info!("water_border is at {}", water_border);
         WorldGenerationSettings {
             seed,
             world_size,
+            land_cover,
             noise: OpenSimplex::new(seed),
+            biomes: Vec::new(),
         }
+    }
+
+    fn with_biome(mut self, biome: Biome) -> Self {
+        self.biomes.push(biome);
+        self
+    }
+
+    fn biome(&self, chunk_coordinates: IVec2) -> Biome {
+        let chunk_value = self.noise.get(chunk_coordinates.as_dvec2().to_array());
+        let water_border = 2.0 * (1.0 - self.land_cover) - 1.0;
+        match chunk_value {
+            v if v < water_border => Biome::new("Ocean", BLUE),
+            v if v >= water_border && v < water_border + 0.1 => Biome::new("Beach", YELLOW),
+            v if v >= water_border + 0.1 && v < 0.9 => Biome::new("Grasslands", GREEN),
+            _ => Biome::new("Mountain", GRAY),
+        }
+    }
+
+    fn biome_color(&self, world_coordinates: IVec2) -> Color {
+        let chunk_coordinates = world_coordinates.div_euclid(CHUNK_SIZE.truncate().as_ivec2());
+        self.biome(chunk_coordinates).color
     }
 
     pub fn generate_preview_image(&self, image_width: u32, image_height: u32) -> Image {
         // get world size in meters
         let (world_width, world_height) = (self.world_size.as_uvec2()).into();
 
-//         let (world_width, world_height) = (self.world_size.as_uvec2()).into();
+        // if we assume that the preview image is smaller than the world,
+        // we want to iterate over every pixel and find its responding color.
 
-//         let max = world_width.max(world_height);
-//         let wideness = world_width as f32 / max as f32;
-//         let highness = world_height as f32 / max as f32;
+        let mut data = Vec::with_capacity(image_width as usize * image_height as usize * 4);
+        for y in 0..image_height {
+            // from the current pixel we try to find the actual position on the map
+            let world_y = y.remap(0..image_height, 0..world_height);
+            let world_y = (world_y as i64 - world_height as i64 / 2) as i32;
+            for x in 0..image_width {
+                let world_x = x.remap(0..image_width, 0..world_width);
+                let world_x = (world_x as i64 - world_width as i64 / 2) as i32;
+                let color = self.biome_color(IVec2::new(world_x, world_y));
+                data.extend_from_slice(&color.to_srgba().to_u8_array());
+            }
+        }
 
-//         let width = (wideness * (i16::MAX - 1) as f32) as u32 / 10;
-//         let height = (highness * (i16::MAX - 1) as f32) as u32 / 10;
-//         info!("{} by {}", width, height);
-
-//         let data = {
-//             let width = width as usize;
-//             let height = height as usize;
-
-//             let noise_map = PlaneMapBuilder::new(self.noise)
-//                 .set_x_bounds(0.0, world_width as f64)
-//                 .set_y_bounds(0.0, world_height as f64)
-//                 .set_size(width, height)
-//                 .build();
-
-//             let mut data = Vec::with_capacity(width * height * 4);
-//             for y in 0..height {
-//                 for x in 0..width {
-//                     let value = noise_map.get_value(x, y);
-//                     let pixel = ((value * 0.5 + 0.5).clamp(0.0, 1.0) * 255.0) as u8;
-//                     data.push(pixel);
-//                     data.push(pixel);
-//                     data.push(pixel);
-//                     data.push(255);
-//                 }
-//             }
-//             data
-//         };
-//         Image::new(
-//             Extent3d {
-//                 width,
-//                 height,
-//                 depth_or_array_layers: 1,
-//             },
-//             TextureDimension::D2,
-//             data,
-//             TextureFormat::Rgba8UnormSrgb,
-//             RenderAssetUsages::all(),
-//         )
-
-        Image::default_uninit()
+        Image::new(
+            Extent3d {
+                width: image_width,
+                height: image_height,
+                depth_or_array_layers: 1,
+            },
+            TextureDimension::D2,
+            data,
+            TextureFormat::Rgba8UnormSrgb,
+            RenderAssetUsages::all(),
+        )
     }
 }
 
 impl Default for WorldGenerationSettings {
     fn default() -> Self {
-        WorldGenerationSettings::new(0, WorldSize::Earth)
+        WorldGenerationSettings::new(0, WorldSize::Earth, 0.292)
+            .with_biome(Biome::new("Ocean", BLUE))
+            .with_biome(Biome::new("Beach", YELLOW))
+            .with_biome(Biome::new("Mountain", GRAY))
+            .with_biome(Biome::new("Grasslands", GREEN))
     }
 }

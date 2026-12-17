@@ -35,6 +35,7 @@ impl Neighbors<IWorldCoordinates> for IWorldCoordinates {
 /// Coordinates of a chunk within the world
 #[derive(Clone, Copy, Eq, Hash, PartialEq, Reflect)]
 pub struct ChunkCoordinates(pub IVec3);
+
 /// Coordinates of a block within a chunk
 pub struct ChunkBlockCoordinates(pub UVec3);
 

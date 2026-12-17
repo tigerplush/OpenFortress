@@ -9,10 +9,12 @@ use bevy::{
 
 mod as_vec2;
 mod neighbors;
+mod remap;
 mod ui_root;
 
 pub use as_vec2::*;
 pub use neighbors::*;
+pub use remap::*;
 pub use ui_root::*;
 
 pub trait AddNamedObserver {

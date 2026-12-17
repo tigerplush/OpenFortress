@@ -1,3 +1,4 @@
+mod biome;
 pub mod block_type;
 mod chunk;
 pub mod chunk_visualisation;
