@@ -60,6 +60,10 @@ impl WorldGenerationSettings {
         }
     }
 
+    pub fn reseed(&mut self) {
+        self.noise = OpenSimplex::new(self.seed);
+    }
+
     fn with_biome(mut self, biome: Biome) -> Self {
         self.biomes.push(biome);
         self
