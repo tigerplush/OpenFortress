@@ -2,14 +2,8 @@ use bevy::prelude::*;
 use bevy_ecs_tilemap::TilemapPlugin;
 use common::{constants::TILE_SIZE, states::AppState};
 
-#[derive(Default, Reflect, Resource)]
-#[reflect(Resource)]
-pub struct WorldGenerationSettings {
-    pub seed: u32,
-}
-
 use crate::{
-    chunk_visualisation,
+    WorldGenerationSettings, chunk_visualisation,
     messages::{BlockUpdate, UpdateMap},
     world_map::WorldMap,
 };
